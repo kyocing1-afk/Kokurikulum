@@ -1,0 +1,440 @@
+/* --- 0. Reset dan Variabel Global --- */
+:root {
+    --color-primary: #1a1a1a;        /* Hitam Elegan */
+    --color-secondary: #ffc72c;      /* Emas/Kuning Premium */
+    --color-background: #f8f8f8;     /* Putih Gading */
+    --color-text-light: #ffffff;
+    --color-shadow-subtle: rgba(0, 0, 0, 0.1);
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --transition-speed: 0.4s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    line-height: 1.6;
+    overflow-x: hidden; /* Mencegah scroll horizontal akibat animasi */
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--color-secondary);
+}
+
+/* --- 1. Navbar dan Kontrol --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: rgba(255, 255, 255, 0.9); /* Sedikit transparan */
+    box-shadow: 0 4px 6px var(--color-shadow-subtle);
+    z-index: 1000;
+    backdrop-filter: blur(10px); /* Efek Glassmorphism Tipis */
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: 1px;
+}
+
+#main-nav a {
+    margin: 0 20px;
+    font-weight: 600;
+    position: relative;
+}
+
+/* Hover Menu: Garis Bawah Emas */
+#main-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--color-secondary);
+    left: 50%;
+    bottom: -5px;
+    transition: width var(--transition-speed) ease-out, left var(--transition-speed) ease-out;
+}
+
+#main-nav a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    font-size: 1.2em;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: transform 0.2s, color var(--transition-speed);
+}
+
+.control-btn:hover {
+    color: var(--color-secondary);
+    transform: scale(1.1);
+}
+
+/* Hamburger Icon (Mobile) */
+.hamburger {
+    display: none; /* Sembunyikan di desktop */
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 15px;
+    padding: 5px;
+    z-index: 1001;
+}
+
+.hamburger .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--color-primary);
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+/* --- 2. Hero Section Mewah --- */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    background: url('https://i.pinimg.com/736x/d3/0a/53/d30a53f5d51c0b7333e76aa9cc256310.jpg') center/cover no-repeat fixed; /* Placeholder Wallpaper Premium */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--color-text-light);
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4); /* Overlay gelap lembut */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 20px;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 4em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+}
+
+.hero-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.5em;
+    font-weight: 300;
+    margin-bottom: 40px;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 15px 35px;
+    font-weight: 600;
+    font-size: 1.1em;
+    color: var(--color-text-light);
+    border: 2px solid var(--color-secondary);
+    border-radius: 5px;
+    transition: all var(--transition-speed);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Efek Glassmorphism pada CTA Button */
+.cta-button.glassmorphism {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button:hover {
+    background: var(--color-secondary);
+    color: var(--color-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(255, 199, 44, 0.4); /* Shadow Emas Lembut */
+}
+
+/* --- 3. Gaya Konten Umum --- */
+.content-section {
+    padding: 80px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 3px;
+    background: var(--color-secondary);
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+}
+
+/* --- 4. Artikel Card Elegan --- */
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.article-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--color-background);
+    box-shadow: 0 10px 30px var(--color-shadow-subtle); /* Shadow Lembut Premium */
+    transition: transform var(--transition-speed) ease-out;
+}
+
+.article-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Glassmorphism pada Card Konten */
+.card-glass {
+    padding: 30px;
+    min-height: 250px;
+    background: rgba(255, 255, 255, 0.4); /* Transparansi ringan */
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+}
+
+.card-glass h3 {
+    font-family: var(--font-heading);
+    color: var(--color-secondary);
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: var(--color-secondary);
+    position: relative;
+}
+
+.read-more::after {
+    content: '→';
+    margin-left: 5px;
+    transition: margin-left 0.2s;
+}
+
+.read-more:hover::after {
+    margin-left: 10px;
+}
+
+/* --- 5. Galeri Grid dan Zoom --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 5px 20px var(--color-shadow-subtle);
+    transition: box-shadow var(--transition-speed);
+}
+
+.gallery-item:hover {
+    box-shadow: 0 0 15px rgba(255, 199, 44, 0.7), 0 5px 20px rgba(0, 0, 0, 0.2); /* Glowing Border Tipis Emas */
+}
+
+/* Overlay untuk Caption */
+.gallery-item::after {
+    content: attr(data-caption);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--color-text-light);
+    font-weight: 400;
+    text-align: center;
+    transform: translateY(100%);
+    transition: transform var(--transition-speed) ease-in-out;
+}
+
+.gallery-item:hover::after {
+    transform: translateY(0);
+}
+
+/* --- 6. Footer --- */
+.footer-section {
+    background-color: var(--color-primary);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 30px 5%;
+    text-align: center;
+}
+
+.footer-section p {
+    margin-bottom: 15px;
+}
+
+.social-links a {
+    color: var(--color-text-light);
+    font-size: 1.5em;
+    margin: 0 10px;
+    padding: 8px 12px;
+    border-radius: 50%;
+    transition: all var(--transition-speed);
+}
+
+.social-links a:hover {
+    color: var(--color-secondary);
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 15px var(--color-secondary);
+}
+
+/* --- 7. Animasi Scroll (Initial State) --- */
+.fade-in, .slide-up, .zoom-in {
+    opacity: 0;
+    transition: all 1s cubic-bezier(0.2, 0.5, 0.1, 1); /* Kurva animasi profesional */
+}
+
+.slide-up {
+    transform: translateY(50px);
+}
+
+.zoom-in {
+    transform: scale(0.95);
+}
+
+/* Class yang ditambahkan JavaScript saat elemen terlihat */
+.fade-in.is-visible, 
+.slide-up.is-visible, 
+.zoom-in.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* --- 8. Responsivitas (Media Queries) --- */
+@media (max-width: 900px) {
+    .hero-title {
+        font-size: 3em;
+    }
+    .hero-subtitle {
+        font-size: 1.2em;
+    }
+    .section-title {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Navbar Mobile */
+    #main-nav {
+        display: none; /* Disembunyikan secara default */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: rgba(0, 0, 0, 0.95); /* Background gelap full-screen */
+        box-shadow: none;
+        padding: 20px 0;
+        height: 100vh; /* Agar menu menutupi seluruh layar */
+        overflow: hidden;
+        transition: transform var(--transition-speed) ease-in-out;
+        transform: translateY(-100%); /* Animasi slide-up saat ditutup */
+    }
+
+    #main-nav.nav-open {
+        display: flex;
+        transform: translateY(0); /* Animasi slide-down saat dibuka */
+    }
+
+    #main-nav a {
+        color: var(--color-text-light);
+        margin: 15px 0;
+        padding: 15px 5%;
+        text-align: center;
+        font-size: 1.2em;
+    }
+    
+    #main-nav a:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .hamburger {
+        display: block; /* Tampilkan di mobile */
+    }
+
+    /* Hamburger Animation */
+    .hamburger.is-active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger.is-active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.is-active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .hero-title {
+        font-size: 2.5em;
+    }
+}
